@@ -1,0 +1,35 @@
+package cdt.bean;
+
+import java.io.Serializable;
+
+public class CDT implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
+    private double inversion;
+    private double interes;
+    private double plazo;
+    private double ganancia;
+    private double valorFuturo;
+    private double impuesto;
+    private static final double ANIO = 360;
+
+    public CDT() {}
+
+    // Lógica de negocio
+    public void calcular() {
+        this.ganancia = inversion * ((interes / 100.0) * (plazo / ANIO));
+        this.valorFuturo = inversion + this.ganancia;
+        this.impuesto = this.ganancia * 0.04;
+    }
+
+    // Getters y Setters
+    public double getInversion() { return inversion; }
+    public void setInversion(double inversion) { this.inversion = inversion; }
+    public double getInteres() { return interes; }
+    public void setInteres(double interes) { this.interes = interes; }
+    public double getPlazo() { return plazo; }
+    public void setPlazo(double plazo) { this.plazo = plazo; }
+    public double getGanancia() { return ganancia; }
+    public double getValorFuturo() { return valorFuturo; }
+    public double getImpuesto() { return impuesto; }
+}
